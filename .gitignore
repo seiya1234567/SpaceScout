@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# venv
+.venv/
+venv/
+
+# env files
+.env
+.env.*
+
+# Docker
+*.log
+
+# OS
+.DS_Store
