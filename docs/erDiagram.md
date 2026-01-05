@@ -1,7 +1,11 @@
 ```mermaid
 erDiagram
-    users ||--o{ property_statuses : checks
-    properties ||--o{ property_statuses : has
+    users ||--o{ property_decision_logs : decides
+    properties ||--o{ property_decision_logs : has
+
+    users ||--o{ property_user_current_status : owns
+    properties ||--o{ property_user_current_status : has
+
 
     users {
         int id PK                "ユーザーID"
@@ -27,16 +31,25 @@ erDiagram
         string listing_url       "掲載URL"
         string source_site       "取得元サイト"
         date published_at        "情報公開日"
-        date updated_up          "情報更新日"
+        date updated_at          "情報更新日"
     }
 
-    property_statuses {
-        int id PK                "ステータスID"
-        int property_id FK       "物件ID"
-        int user_id FK           "ユーザーID"
-        string status            "確認ステータス"
-        datetime checked_at      "確認日時"
-        boolean has_inquired     "問い合わせ済み"
-        string skip_reason       "スキップ理由"
+    property_decision_logs {
+        int id PK               "ログID"
+        int property_id FK      "物件ID"
+        int user_id FK          "ユーザーID"
+        string status           "確認ステータス"
+        datetime decided_at     "判断日時"
+        text memo               "判断理由"
+        %%UNIQUE user_id, property_id
     }
+
+    property_user_current_status {
+        int id PK              ""
+        int property_id FK     "物件ID"
+        int user_id FK         "ユーザーID"
+        string current_status  "確認ステータス"
+        datetime updated_at    "更新日時"
+    }
+
 ```
